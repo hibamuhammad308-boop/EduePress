@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPress - Home</title>
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <style>
+        /* تنسيقات قسم الهيرو - نفسها */
+        
+        .hero-section {
+            position: relative;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('./assets/css/img/hero-gir.png');
+            background-size: cover;
+            background-position: center right;
+            background-repeat: no-repeat;
+            z-index: -1;
+        }
+        
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        .hero-text {
+            max-width: 500px;
+        }
+        
+        .hero-title {
+            font-size: 48px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+        
+        .hero-subtitle {
+            font-size: 48px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero-divider {
+            width: 80px;
+            height: 4px;
+            background-color: #ddd;
+            margin-bottom: 30px;
+        }
+        
+        .hero-description {
+            color: #666;
+            margin-bottom: 40px;
+            line-height: 1.6;
+            font-size: 16px;
+            max-width: 500px;
+        }
+        
+        .cta-button {
+            background-color: #FF782D;
+            color: white;
+            width: 170px;
+            height: 48px;
+            border-radius: 24px;
+            padding: 10px 24px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            gap: 10px;
+        }
+        
+        .cta-button:hover {
+            background-color: #e56e00;
+        }
+
+        /* تنسيقات قسم الفئات - معدلة حسب الأبعاد الجديدة */
+        .categories-section {
+            padding: 80px 0;
+            background-color: #f9f9f9;
+        }
+        
+        .categories-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .categories-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 50px;
+        }
+        
+        .categories-title-container h2 {
+            font-size: 36px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .categories-subtitle {
+            color: #666;
+            font-size: 16px;
+        }
+        
+        .all-categories-btn {
+            background-color: transparent;
+            color: #ff7b00;
+            border: 2px solid #ff7b00;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+        
+        .all-categories-btn:hover {
+            background-color: #ff7b00;
+            color: white;
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            }
+        
+        .category-card {
+            background-color: white;
+            width: 234px;
+            height: 234px;
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            border: 1px solid #EAEAEA;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-sizing: border-box;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .category-icon {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            margin-bottom: 20px;
+        }
+        
+        .category-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+            transition: color 0.3s;
+        }
+        
+        .category-card:hover .category-name {
+            color: #ff7b00;
+        }
+        
+        .course-count {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .courses-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.course-card {
+    flex: 1; /* كل الكروت تأخذ نفس العرض */
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    background: white;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.course-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.course-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+}
+
+.course-content {
+    padding: 20px;
+}
+
+.course-instructor {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.course-title {
+    font-size: 18px;
+    margin: 10px 0;
+    color: #333;
+    line-height: 1.4;
+}
+
+.course-features {
+    display: flex;
+    gap: 20px;
+    margin: 15px 0;
+}
+
+.course-feature {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #666;
+    font-size: 14px;
+}
+
+.course-feature img {
+    width: 16px;
+    height: 16px;
+}
+
+.course-price {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.price-old {
+    text-decoration: line-through;
+    color: #999;
+    margin-right: 10px;
+    font-size: 14px;
+}
+
+.price-new {
+    color: #28a745;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.course-level {
+    background: black;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.course-level:hover {
+    background: #070d14;
+}
+.leather-section {
+    background-image: url('./assets/css/img/leather-large.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    padding: 0;
+    position: relative;
+}
+
+.leather-content {
+    max-width: 600px;
+    margin-left: 100px;
+    color: white;
+}
+
+.leather-subtitle {
+    font-family: 'Exo', sans-serif;
+    font-weight: 600;
+    font-size: 32px;
+    line-height: 120%;
+    text-transform: capitalize;
+    color: #000; /* أسود */
+    display: block;
+    margin-bottom: 15px;
+}
+
+.leather-title {
+    font-family: 'Exo', sans-serif;
+    font-weight: 600;
+    font-size: 32px;
+    line-height: 120%;
+    text-transform: capitalize;
+    color: #000; /* أسود */
+    margin-bottom: 20px;
+}
+
+.leather-description {
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 150%;
+    color: #888; /* رمادي */
+    margin-bottom: 30px;
+}
+
+.leather-button {
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    background-color: #FF782D;
+    color: white;
+    border: none;
+    border-radius: 24px;
+    padding: 10px 24px;
+    width: 177px;
+    height: 48px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.leather-button:hover {
+    background-color: #e66925;
+}
+
+/* للشاشات الصغيرة */
+@media (max-width: 768px) {
+    .leather-section {
+        background-image: url('./assets/css/img/leather-mobile.png');
+        min-height: 500px;
+        margin: 0;
+        padding: 0;
+    }
+    
+    .leather-content {
+        margin: 0;
+        padding: 40px 20px;
+        max-width: 100%;
+        text-align: center;
+    }
+    
+    .leather-subtitle {
+        font-size: 28px;
+    }
+    
+    .leather-title {
+        font-size: 28px;
+    }
+    
+    .leather-description {
+        font-size: 16px;
+    }
+    
+    .leather-button {
+        width: 160px;
+        height: 44px;
+        font-size: 16px;
+    }
+}
+
+/* للشاشات الصغيرة - كل كرت بسطر كامل */
+@media (max-width: 768px) {
+    .courses-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .course-card {
+        width: 100%;
+    }
+}
+        
+        
+        /* تنسيقات الموبايل */
+        @media (max-width: 1200px) {
+            .categories-grid {
+                grid-template-columns: repeat(3, 1fr);
+                justify-items: center;
+            }
+        }
+        
+        @media (max-width: 1024px) {
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+                justify-items: center;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                min-height: 500px;
+                padding: 0 15px;
+            }
+            
+            .hero-background {
+                background-image: url('./assets/css/img/hero-mobile.png');
+                background-position: center;
+            }
+            
+            .hero-text {
+                text-align: center;
+                max-width: 100%;
+            }
+            
+            .hero-title, .hero-subtitle {
+                font-size: 36px;
+            }
+            
+            .hero-divider {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            
+            .hero-description {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            
+            .categories-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .all-categories-btn {
+                display: none;
+            }
+            
+            .categories-title-container {
+                margin-bottom: 20px;
+            }
+            
+            .categories-grid {
+                grid-template-columns: 1fr;
+                justify-items: center;
+            }
+            
+            .category-card {
+                width: 100%;
+                max-width: 234px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-title, .hero-subtitle {
+                font-size: 28px;
+            }
+            
+            .cta-button {
+                width: 150px;
+                height: 44px;
+                font-size: 14px;
+            }
+            
+            .category-card {
+                padding: 25px 15px;
+                height: 220px;
+            }
+        }
+        
+        /* تنسيقات خاصة للشاشات الصغيرة جداً */
+        @media (max-width: 375px) {
+            .hero-section {
+                min-height: 450px;
+                padding: 0 10px;
+            }
+            
+            .hero-title, .hero-subtitle {
+                font-size: 24px;
+            }
+            
+            .hero-description {
+                font-size: 14px;
+            }
+            
+            .category-card {
+                height: 200px;
+            }
+        }
+        .stats-section {
+    padding: 80px 20px;
+    background: #fff;
+}
+
+.stats-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.stats-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.stat-item {
+    width: 284px;
+    height: 161px;
+    background: #F5F5F5; /* رمادي */
+    border-radius: 20px;
+    padding: 40px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.stat-number {
+    font-family: 'Exo', sans-serif;
+    font-weight: 600;
+    font-size: 48px;
+    line-height: 120%;
+    color: #FF782D; /* برتقالي */
+    margin-bottom: 10px;
+}
+
+.stat-label {
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 150%;
+    color: #000; /* أسود */
+}
+
+/* للشاشات الصغيرة */
+@media (max-width: 768px) {
+    .stats-flex {
+        flex-direction: column;
+        gap: 16px;
+    }
+    
+    .stat-item {
+        width: 100%;
+        max-width: 284px;
+    }
+}
+.skills-section {
+    padding: 80px 20px;
+    background: #fff;
+}
+
+.skills-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+
+.skills-image {
+    flex: 1;
+}
+
+.skills-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    display: block;
+}
+
+.skills-content {
+    flex: 1;
+}
+
+.skills-title {
+    font-family: 'Exo', sans-serif;
+    font-weight: 600;
+    font-size: 32px;
+    line-height: 120%;
+    color: #000;
+    margin-bottom: 20px;
+}
+
+.skills-description {
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 150%;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.certifications-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.certification-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    color: #000;
+}
+
+.check-icon {
+    color: #28a745; /* أخضر */
+    font-weight: bold;
+    font-size: 20px;
+}
+
+/* الزر - نفس تنسيق الأزرار السابقة */
+.skills-button {
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    background-color: #FF782D;
+    color: white;
+    border: none;
+    border-radius: 24px;
+    padding: 10px 24px;
+    width: 177px;
+    height: 48px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.skills-button:hover {
+    background-color: #e66925;
+}
+
+/* للشاشات الصغيرة */
+@media (max-width: 768px) {
+    .skills-container {
+        flex-direction: column;
+        gap: 40px;
+    }
+    
+    .skills-title {
+        font-size: 28px;
+    }
+    
+    .skills-description {
+        font-size: 16px;
+    }
+}
+.student-section {
+    background-image: url('./assets/css/img/academy-bg.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.student-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 30px;
+}
+
+.student-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.student-image img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+}
+
+.student-title {
+    font-family: 'Exo', sans-serif;
+    font-weight: 600;
+    font-size: 28px;
+    line-height: 120%;
+    color: #000;
+    margin: 0;
+}
+
+.student-buttons {
+    display: flex;
+    gap: 25px; /* فراغ أكبر بين الأزرار */
+    align-items: center;
+}
+
+/* الزر البرتقالي الأساسي - أكبر */
+.btn-primary {
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+    font-size: 18px; /* خط أكبر */
+    background-color: #FF782D;
+    color: white;
+    border: none;
+    border-radius: 24px;
+    padding: 14px 30px; /* padding أكبر */
+    width: 200px; /* عرض أكبر */
+    height: 52px; /* ارتفاع أكبر */
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #e66925;
+}
+
+/* الزر الشفاف الثانوي */
+.btn-secondary {
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    background-color: transparent;
+    color: #FF782D;
+    border: 2px solid #FF782D;
+    border-radius: 24px;
+    padding: 12px 24px;
+    width: 156px;
+    height: 48px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background-color: #FF782D;
+    color: white;
+}
+
+/* للشاشات الصغيرة */
+@media (max-width: 768px) {
+    .student-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+    
+    .student-left {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .student-image img {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .student-title {
+        font-size: 24px;
+    }
+    
+    .student-buttons {
+        flex-direction: column;
+        gap: 15px; /* فراغ أكبر على الموبايل */
+    }
+    
+    .btn-primary {
+        width: 220px; /* أكبر على الموبايل */
+        height: 54px;
+    }
+    
+    .btn-secondary {
+        width: 200px;
+    }
+}
+
+    </style>
+</head>
+<body>
+    <!-- النافبار - نفس كود index.html -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <img src="./assets/css/img/Isolation_Mode.png" alt="EduPress" class="logo">
+            <span>EduPress</span>
+        </div>
+        
+        <ul class="nav-menu">
+            <li><a href="home.html" class="active">Home</a></li>
+            <li><a href="course.html">Course</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Page</a></li>
+            <li><a href="#">Premium Theme</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <a href="index.html" class="login-link">Login</a>
+            <span class="separator">/</span>
+            <a href="index.html" class="register-link">Register</a>
+            <img src="./assets/css/img/Search (1).png" alt="Search" class="nav-icon"> 
+        </div>
+
+        <img src="./assets/css/img/Component 2.png" alt="Menu" class="hamburger">
+    </nav>
+
+    <!-- قسم الهيرو -->
+    <section class="hero-section">
+        <div class="hero-background"></div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">Build Skills With</h1>
+                <h2 class="hero-subtitle">Online Course</h2>
+                <div class="hero-divider"></div>
+                <p class="hero-description">
+                    We denounce with righteous indignation and dislike men who are so languid and demoralized that carried trouble.
+                </p>
+                <a href="#" class="cta-button">Post Common</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الفئات المحدث -->
+    <section class="categories-section">
+        <div class="categories-container">
+            <div class="categories-header">
+                <div class="categories-title-container">
+                    <h2>Top Categories</h2>
+                    <p class="categories-subtitle">Explore our Product Categories</p>
+                </div>
+                <a href="#" class="all-categories-btn">All Categories</a>
+            </div>
+            
+            <div class="categories-grid">
+                <!-- بطاقة الفئة 1 -->
+                <div class="category-card">
+                    <img src="./assets/css/img/art-design.svg" alt="Art & Design" class="category-icon">
+                    <h3 class="category-name">Art & Design</h3>
+                    <p class="course-count">31 Course</p>
+                </div>
+                
+                <!-- بطاقة الفئة 2 -->
+                <div class="category-card">
+                    <img src="./assets/css/img/development-icon.png" alt="Development" class="category-icon">
+                    <h3 class="category-name">Development</h3>
+                    <p class="course-count">35 Course</p>
+                </div>
+                
+                <!-- بطاقة الفئة 3 -->
+                <div class="category-card">
+                    <img src="./assets/css/img/communication-icon.png" alt="Communication" class="category-icon">
+                    <h3 class="category-name">Communication</h3>
+                    <p class="course-count">30 Course</p>
+                </div>
+                
+                <!-- بطاقة الفئة 4 -->
+                <div class="category-card">
+                    <img src="./assets/css/img/videography-icon.png" alt="Videography" class="category-icon">
+                    <h3 class="category-name">Videography</h3>
+                    <p class="course-count">30 Course</p>
+                </div>
+                
+                <!-- بطاقة الفئة 5 -->
+                <div class="category-card">
+                    <img src="./assets/css/img/marketing-icon.png" alt="Marketing" class="category-icon">
+                    <h3 class="category-name">Marketing</h3>
+                    <p class="course-count">31 Course</p>
+                </div>
+                
+                <!-- بطاقة الفئة 6 -->
+                <div class="category-card">
+                    <img src="./assets/css/img/content-writing-icon.png" alt="Content Writings" class="category-icon">
+                    <h3 class="category-name">Content Writings</h3>
+                    <p class="course-count">31 Course</p>
+                </div>
+                
+                <!-- بطاقة الفئة 7 -->
+                <div class="category-card">
+                    <img src="./assets/css/img/finance-icon.png" alt="Finance" class="category-icon">
+                    <h3 class="category-name">Finance</h3>
+                    <p class="course-count">30 Course</p>
+                </div>
+                
+                <!-- بطاقة الفئة 8 -->
+                <div class="category-card">
+                    <img src="./assets/css/img/science-icon.png" alt="Science" class="category-icon">
+                    <h3 class="category-name">Science</h3>
+                    <p class="course-count">30 Course</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="courses-container">
+    <div class="course-card">
+        <img src="./assets/css/img/course1.png" alt="Course" class="course-image">
+        <div class="course-content">
+            <div class="course-instructor">by determined-poitras</div>
+            <h3 class="course-title">Cover And Use Website With LoremPress</h3>
+            <div class="course-features">
+                <div class="course-feature">
+                    <img src="./assets/css/img/clock-icon.png" alt="Duration">
+                    <span>2Weeks</span>
+                </div>
+                <div class="course-feature">
+                    <img src="./assets/css/img/hat-icon.png" alt="Lessons">
+                    <span>156 Students</span>
+                </div>
+            </div>
+            <div class="course-price">
+                <div>
+                    <span class="price-old">$49.99</span>
+                    <span class="price-new">FREE</span>
+                </div>
+                <div class="course-level">View more</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="course-card">
+        <img src="./assets/css/img/course2.png" alt="Course" class="course-image">
+        <div class="course-content">
+            <div class="course-instructor">by determined-poitras</div>
+            <h3 class="course-title">Cover And Use Website With LoremPress</h3>
+            <div class="course-features">
+                <div class="course-feature">
+                    <img src="./assets/css/img/clock-icon.png" alt="Duration">
+                    <span>2Weeks</span>
+                </div>
+                <div class="course-feature">
+                    <img src="./assets/css/img/hat-icon.png" alt="Lessons">
+                    <span>156 Students</span>
+                </div>
+            </div>
+            <div class="course-price">
+                <div>
+                    <span class="price-old">$49.99</span>
+                    <span class="price-new">FREE</span>
+                </div>
+                <div class="course-level">View more</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="course-card">
+        <img src="./assets/css/img/course3.png" alt="Course" class="course-image">
+        <div class="course-content">
+            <div class="course-instructor">by determined-poitras</div>
+            <h3 class="course-title">Cover And Use Website With LoremPress</h3>
+            <div class="course-features">
+                <div class="course-feature">
+                    <img src="./assets/css/img/clock-icon.png" alt="Duration">
+                    <span>2Weeks</span>
+                </div>
+                <div class="course-feature">
+                    <img src="./assets/css/img/hat-icon.png" alt="Lessons">
+                    <span>156 Students</span>
+                </div>
+            </div>
+            <div class="course-price">
+                <div>
+                    <span class="price-old">$49.99</span>
+                    <span class="price-new">FREE</span>
+                </div>
+                <div class="course-level">View more</div>
+            </div>
+        </div>
+    </div>
+</div>
+<section class="leather-section">
+    <div class="leather-content">
+        <span class="leather-subtitle">GET MORE POWER FROM</span>
+        <h1 class="leather-title">LearnPress Add-Ons</h1>
+        <p class="leather-description">The next level of LearnPress - LMS WordPress Plugin, More Powerful, Flexible and Magical Inside.</p>
+        <button class="leather-button">Explore Course</button>
+    </div>
+</section>
+<section class="stats-section">
+    <div class="stats-container">
+        <div class="stats-flex">
+            <div class="stat-item">
+                <h3 class="stat-number">25K+</h3>
+                <p class="stat-label">Active Students</p>
+            </div>
+            <div class="stat-item">
+                <h3 class="stat-number">899</h3>
+                <p class="stat-label">Total Courses</p>
+            </div>
+            <div class="stat-item">
+                <h3 class="stat-number">158</h3>
+                <p class="stat-label">Interview</p>
+            </div>
+            <div class="stat-item">
+                <h3 class="stat-number">100%</h3>
+                <p class="stat-label">Statistics Rate</p>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="skills-section">
+    <div class="skills-container">
+        <!-- الصورة على اليسار -->
+        <div class="skills-image">
+            <img src="./assets/css/img/skills-image.png" alt="Skills">
+        </div>
+
+        <!-- المحتوى على اليمين -->
+        <div class="skills-content">
+            <h2 class="skills-title">Grow us your skill with LearnPress LMS</h2>
+            <p class="skills-description">We denounce with righteous indignation and dislike men who are so beguiled and demoralized that cannot trouble.</p>
+            
+            <!-- القائمة -->
+            <div class="certifications-list">
+                <div class="certification-item">
+                    <span class="check-icon">✓</span>
+                    <span>Certification</span>
+                </div>
+                <div class="certification-item">
+                    <span class="check-icon">✓</span>
+                    <span>Certification</span>
+                </div>
+                <div class="certification-item">
+                    <span class="check-icon">✓</span>
+                    <span>Certification</span>
+                </div>
+                <div class="certification-item">
+                    <span class="check-icon">✓</span>
+                    <span>Certification</span>
+                </div>
+            </div>
+
+            <!-- الزر -->
+            <button class="skills-button">Explore Course</button>
+        </div>
+    </div>
+</section>
+<section class="student-section">
+    <div class="student-container">
+        <!-- صورة الطالب والنص على اليسار -->
+        <div class="student-left">
+            <div class="student-image">
+                <img src="./assets/css/img/student-image.png" alt="Student">
+            </div>
+            <h2 class="student-title">Let’s Start With Academy LMS</h2>
+        </div>
+
+        <!-- الأزرار على اليمين -->
+        <div class="student-buttons">
+            <button class="btn-secondary">I'm a student</button>
+            <button class="btn-primary">Become an Instructor</button>
+        </div>
+    </div>
+</section>
+    <!-- الفوتر - نفس كود index.html -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <section>
+                <div class="footer-brand">
+                    <img src="./assets/css/img/Isolation_Mode.png" alt="EduPress">
+                    <span>EduPress</span>
+                </div>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            </section>
+
+            <section>
+                <h4>GET HELP</h4>
+                <a href="contact.html">Connect Us</a>
+                <a href="#">Latent Articles</a>
+                <a href="page.html">FAQ</a>
+            </section>
+
+            <section>
+                <h4>PROGRAMS</h4>
+                <a href="#">Art & Design</a>
+                <a href="">Business</a>
+                <a href="#">IT & Software Languages</a>
+                <a href="#">Programming</a>
+            </section>
+
+            <section>
+                <h4>CONTACT US</h4>
+                <p>Address: 2321 New Design St., Lorem Ipsum10 Hudson Yards, USA</p>
+                <p>Tel: + (123) 2500-507-8988</p>
+                <p>Mail: supportlimd@gmail.com</p>
+                <div class="social-icons">
+                    <a href="#"><img src="./assets/css/img/face (2).png" alt="Facebook"></a>
+                    <a href="#"><img src="./assets/css/img/thread.png" alt="Twitter"></a>
+                    <a href="#"><img src="./assets/css/img/youtube.png" alt="YouTube"></a>
+                    <a href="#"><img src="./assets/css/img/insta.png" alt="Instagram"></a>
+                </div>
+            </section>
+        </div>
+        
+        <div class="copyright">
+            <p>Copyright © 2024 LamnPress UAS | Powered by ThimPress.</p>
+        </div>
+    </footer>
+</body>
+</html>

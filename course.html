@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - EduPress</title>
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <style >
+        @import url('https://fonts.googleapis.com/css2?family=Exo:wght@600&family=Jost&display=swap');
+
+        .home-main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* قسم العنوان والبحث */
+        .courses-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .courses-header h1 {
+            font-family: 'Exo', sans-serif;
+            font-weight: 600;
+            font-size: 36px;
+            color: #2c3e50;
+        }
+
+        .search-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 8px 15px;
+            gap: 10px;
+        }
+
+        .search-box input {
+            border: none;
+            outline: none;
+            font-family: 'Jost', sans-serif;
+            font-size: 16px;
+            width: 200px;
+        }
+
+        .search-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .search-icons img {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+        }
+
+        /* شبكة الكورسات - 3 أعمدة */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+
+        .course-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .course-content {
+            padding: 20px;
+        }
+
+        .course-instructor {
+            
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 8px;
+            font-family: Jost;
+            font-weight: 400;
+            font-style: Regular;
+            font-size: 16px;
+            line-height: 150%;
+            letter-spacing: 0%;
+            vertical-align: middle;
+        }
+
+        .course-title {
+            font-family: 'Exo', sans-serif;
+            font-weight: 600;
+            font-size: 18px;
+            color:black;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .course-features {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .course-feature {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-family: 'Jost', sans-serif;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .course-feature img {
+            width: 16px;
+            height: 16px;
+        }
+
+        .course-price {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .price-old {
+            font-family: 'Jost', sans-serif;
+            color: #999;
+            text-decoration: line-through;
+            font-size: 14px;
+        }
+
+        .price-new {
+            font-family: 'Exo', sans-serif;
+            font-weight: 600;
+            color: #27ae60;
+            font-size: 18px;
+        }
+
+        .course-level {
+            font-family: Jost;
+            font-weight: 500;
+            font-style: Medium;
+            font-size: 18px;
+            line-height: 150%;
+            letter-spacing: 0%;
+            text-align: right;
+            vertical-align: middle;
+            text-transform: capitalize;
+            color: black;
+            padding: 4px 12px;
+            
+        }
+
+
+        /* تجاوب للهواتف */
+        @media (max-width: 1024px) {
+            .courses-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .courses-header {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+
+            .search-section {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .search-box input {
+                width: 150px;
+            }
+
+            .home-main {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- النافبار -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <img src="./assets/css/img/Isolation_Mode.png" alt="EduPress" class="logo">
+            <span>EduPress</span>
+        </div>
+        
+        <ul class="nav-menu">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="course.html" style="color: #ff6b35;">Course</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="page.html">Page</a></li>
+            <li><a href="#">Premium Theme</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <a href="index.html" class="login-link">Login</a>
+            <span class="separator">/</span>
+            <a href="index.html" class="register-link">Register</a>
+            <img src="./assets/css/img/Search (1).png" alt="Search" class="nav-icon">
+        </div>
+
+        <img src="./assets/css/img/Component 2.png" alt="Menu" class="hamburger">
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="home-main">
+        <!-- قسم العنوان والبحث -->
+        <section class="courses-header">
+            <h1>All Courses</h1>
+            <div class="search-section">
+                <div class="search-box">
+                    <img src="./assets/css/img/search-icon.png" alt="Search">
+                    <input type="text" placeholder="Search">
+                </div>
+                <div class="search-icons">
+                    <img src="./assets/css/img/filter-icon.png" alt="Filter">
+                    <img src="./assets/css/img/sort-icon.png" alt="Sort">
+                </div>
+            </div>
+        </section>
+
+        <!-- شبكة الكورسات - 6 كورسات (صفين) -->
+        <section class="courses-grid">
+            <!-- الصف الأول - 3 كورسات -->
+            <div class="course-card">
+                <img src="./assets/css/img/course1.png" alt="Course" class="course-image">
+                <div class="course-content">
+                    <div class="course-instructor">by determined-poitras</div>
+                    <h3 class="course-title">Cover And Use Website With LoremPress</h3>
+                    <div class="course-features">
+                        <div class="course-feature">
+                            <img src="./assets/css/img/clock-icon.png" alt="Duration">
+                            <span>2Weeks</span>
+                        </div>
+                        <div class="course-feature">
+                            <img src="./assets/css/img/hat-icon.png" alt="Lessons">
+                            <span>156 Students</span>
+                        </div>
+                    </div>
+                    <div class="course-price">
+                        <div>
+                            <span class="price-old">$49.99</span>
+                            <span class="price-new">FREE</span>
+                            </div>
+                        <div class="course-level">View more</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="course-card">
+                <img src="./assets/css/img/course2.png" alt="Course" class="course-image">
+                <div class="course-content">
+                    <div class="course-instructor">by determined-poitras</div>
+                    <h3 class="course-title">Cover And Use Website With LoremPress</h3>
+                    <div class="course-features">
+                        <div class="course-feature">
+                            <img src="./assets/css/img/clock-icon.png" alt="Duration">
+                            <span>2Weeks</span>
+                        </div>
+                        <div class="course-feature">
+                            <img src="./assets/css/img/hat-icon.png" alt="Lessons">
+                            <span>156 Students</span>
+                        </div>
+                    </div>
+                    <div class="course-price">
+                        <div>
+                            <span class="price-old">$49.99</span>
+                            <span class="price-new">FREE</span>
+                        </div>
+                        <div class="course-level">View more</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="course-card">
+                <img src="./assets/css/img/course3.png" alt="Course" class="course-image">
+                <div class="course-content">
+                    <div class="course-instructor">by determined-poitras</div>
+                    <h3 class="course-title">Cover And Use Website With LoremPress</h3>
+                    <div class="course-features">
+                        <div class="course-feature">
+                            <img src="./assets/css/img/clock-icon.png" alt="Duration">
+                            <span>2Weeks</span>
+                        </div>
+                        <div class="course-feature">
+                            <img src="./assets/css/img/hat-icon.png" alt="Lessons">
+                            <span>156 Students</span>
+                        </div>
+                    </div>
+                    <div class="course-price">
+                        <div>
+                            <span class="price-old">$49.99</span>
+                            <span class="price-new">FREE</span>
+                        </div>
+                        <div class="course-level">View more</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الصف الثاني - 3 كورسات -->
+            <div class="course-card">
+                <img src="./assets/css/img/course4.png" alt="Course" class="course-image">
+                <div class="course-content">
+                    <div class="course-instructor">by determined-poitras</div>
+                    <h3 class="course-title">Cover And Use Website With LoremPress</h3>
+                    <div class="course-features">
+                        <div class="course-feature">
+                            <img src="./assets/css/img/clock-icon.png" alt="Duration">
+                            <span>2Weeks</span>
+                        </div>
+                        <div class="course-feature">
+                            <img src="./assets/css/img/hat-icon.png" alt="Lessons">
+                            <span>156 Students</span>
+                        </div>
+                    </div>
+                    <div class="course-price">
+                        <div>
+                            <span class="price-old">$49.99</span>
+                            <span class="price-new">FREE</span>
+                        </div>
+                        <div class="course-level">View more</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="course-card">
+                <img src="./assets/css/img/course5.png" alt="Course" class="course-image">
+                <div class="course-content">
+                    <div class="course-instructor">by determined-poitras</div>
+                    <h3 class="course-title">Cover And Use Website With LoremPress</h3>
+                    <div class="course-features">
+                        <div class="course-feature">
+                            <img src="./assets/css/img/clock-icon.png" alt="Duration">
+                            <span>2Weeks</span>
+                        </div>
+                        <div class="course-feature">
+                            <img src="./assets/css/img/hat-icon.png" alt="Lessons">
+                            <span>156 Students</span>
+                        </div>
+                    </div>
+                    <div class="course-price">
+                        <div>
+                            <span class="price-old">$49.99</span>
+                            <span class="price-new">FREE</span>
+                        </div>
+                        <div class="course-level">View more</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="course-card">
+                <img src="./assets/css/img/course6.png" alt="Course" class="course-image">
+                <div class="course-content">
+                    <div class="course-instructor">by determined-poitras</div>
+                    <h3 class="course-title">Cover And Use Website With LoremPress</h3>
+                    <div class="course-features">
+                        <div class="course-feature">
+                            <img src="./assets/css/img/clock-icon.png" alt="Duration">
+                            <span>2Weeks</span>
+                        </div>
+                        <div class="course-feature">
+                            <img src="./assets/css/img/hat-icon.png" alt="Lessons">
+                            <span>156 Students</span>
+                        </div>
+                    </div>
+                    <div class="course-price">
+                        <div>
+                            <span class="price-old">$49.99</span>
+                            <span class="price-new">FREE</span>
+                        </div>
+                        <div class="course-level">View more</div>
+                        </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- الفوتر -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <section>
+                <div class="footer-brand">
+                    <img src="./assets/css/img/Isolation_Mode.png" alt="EduPress">
+                    <span>EduPress</span>
+                </div>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            </section>
+
+
+            <section>
+            <h4>GET HELP</h4>
+            <a href="contact.html">Connect Us</a>
+            <a href="#">Latent Articles</a>
+            <a href="page.html">FAQ</a>
+        </section>
+
+            <section>
+                <h4>PROGRAMS</h4>
+                <a href="#">Art & Design</a>
+                <a href="">Business</a>
+                <a href="#">IT & Software Languages</a>
+                <a href="">Programming</a>
+            </section>
+
+            <section>
+                <h4>CONTACT US</h4>
+                <p>Address: 2321 New Design St., Lorem Ipsum10 Hudson Yards, USA</p>
+                <p>Tel: + (123) 2500-507-8988</p>
+                <p>Mail: supportlimd@gmail.com</p>
+                <div class="social-icons">
+                    <a href="#"><img src="./assets/css/img/face (2).png" alt="Facebook"></a>
+                    <a href="#"><img src="./assets/css/img/thread.png" alt="Twitter"></a>
+                    <a href="#"><img src="./assets/css/img/youtube.png" alt="YouTube"></a>
+                    <a href="#"><img src="./assets/css/img/insta.png" alt="Instagram"></a>
+                </div>
+            </section>
+        </div>
+        
+        <div class="copyright">
+            <p>Copyright © 2024 LamnPress UAS | Powered by ThimPress.</p>
+        </div>
+    </footer>
+</body>
+</html>

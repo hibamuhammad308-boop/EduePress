@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page - EduPress</title>
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <style>
+        /* تنسيقات قسم الأسئلة الشائعة فقط */
+        .page-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+        
+        .page-content h1 {
+            text-align:left;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: #2c3e50;
+            font-family: 'Exo', sans-serif;
+            font-weight: 600;
+        }
+        
+        .faq-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .faq-column {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .faq-item {
+            background: #F5F5F5;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-toggle {
+            display: none;
+        }
+        
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .question-text {
+            font-family: 'Exo', sans-serif;
+            font-weight: 600;
+            font-size: 16px;
+            line-height: 120%;
+            letter-spacing: 0%;
+            text-transform: capitalize;
+            color: #2c3e50;
+            transition: color 0.3s ease;
+        }
+        
+        .arrow {
+            width: 20px;
+            height: 20px;
+            transition: transform 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .arrow svg {
+            width: 100%;
+            height: 100%;
+            fill: #666;
+        }
+        
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: #F5F5F5;
+        }
+        
+        .answer-content {
+            padding: 0 25px;
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .answer-content p {
+            margin-bottom: 15px;
+        }
+        
+        /* States when FAQ is open */
+        .faq-toggle:checked + .faq-question .question-text {
+            color: #FF782D;
+        }
+        
+        .faq-toggle:checked + .faq-question .arrow {
+            transform: rotate(180deg);
+        }
+        
+        .faq-toggle:checked + .faq-question .arrow svg {
+            fill: #FF782D;
+        }
+        
+        .faq-toggle:checked + .faq-question + .faq-answer {
+            max-height: 200px;
+            padding-bottom: 20px;
+        }
+        
+            .page-image {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+        
+        @media (max-width: 768px) {
+            .faq-columns {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .page-content {
+                max-width: 100%;
+                padding: 20px 15px;
+            }
+            
+            .page-content h1 {
+                font-size: 2rem;
+                margin-bottom: 30px;
+            }
+            
+            .faq-question {
+                padding: 15px 20px;
+            }
+            
+            .question-text {
+                font-size: 14px;
+            }
+            
+            .answer-content {
+                padding: 0 20px;
+            }
+            
+            .faq-toggle:checked + .faq-question + .faq-answer {
+                max-height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <img src="./assets/css/img/Isolation_Mode.png" alt="EduPress" class="logo">
+            <span>EduPress</span>
+        </div>
+        
+        <ul class="nav-menu">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="course.html">Course</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="#">Page</a></li>
+            <li><a href="premium-theme.html">Premium Theme</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <a href="index.html" class="login-link">Login</a>
+            <span class="separator">/</span>
+            <a href="index.html" class="register-link">Register</a>
+            <img src="./assets/css/img/Search (1).png" alt="Search" class="nav-icon">
+        </div>
+
+        <img src="./assets/css/img/Component 2.png" alt="Menu" class="hamburger">
+    </nav>
+
+    <div class="breadcrumb">
+        <a href="index.html">Homepage</a>
+        <span>|</span>
+        <a href="#" class="active">FAQs</a>
+    </div>
+
+    <main class="page-content">
+        <h1>FAQs</h1>
+        
+        <div class="faq-columns">
+            <!-- العمود الأول -->
+            <div class="faq-column">
+                <!-- FAQ Item 1 -->
+                <div class="faq-item">
+                    <input type="checkbox" id="faq1" class="faq-toggle">
+                    <label for="faq1" class="faq-question">
+                        <span class="question-text">What Does Royalty Free Mean?</span>
+                        <span class="arrow">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M7.41 8.84L12 13.42l4.59-4.58L18 10.25l-6 6-6-6z"/>
+                            </svg>
+                        </span>
+                    </label>
+                    <div class="faq-answer">
+                        <div class="answer-content">
+                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras facilitis facilisis nibh eros dio felis, adipiscing leclitis. Uma, donet turpis sapienis volutpat. Quisque nec non met quis. Vasca tellus justo odio patrullent mauris condatur bonen in.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="faq-item">
+                    <input type="checkbox" id="faq2" class="faq-toggle">
+                    <label for="faq2" class="faq-question">
+                        <span class="question-text">What Does Royalty Free Mean?</span>
+                        <span class="arrow">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M7.41 8.84L12 13.42l4.59-4.58L18 10.25l-6 6-6-6z"/>
+                            </svg>
+                        </span>
+                    </label>
+                    <div class="faq-answer">
+                        <div class="answer-content">
+                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras facilitis facilisis nibh eros dio felis, adipiscing leclitis. Uma, donet turpis sapienis volutpat. Quisque nec non met quis. Vasca tellus justo odio patrullent mauris condatur bonen in.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="faq-item">
+                    <input type="checkbox" id="faq3" class="faq-toggle">
+                    <label for="faq3" class="faq-question">
+                        <span class="question-text">What Does Royalty Free Mean?</span>
+                        <span class="arrow">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M7.41 8.84L12 13.42l4.59-4.58L18 10.25l-6 6-6-6z"/>
+                            </svg>
+                        </span>
+                    </label>
+                    <div class="faq-answer">
+                        <div class="answer-content">
+                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras facilitis facilisis nibh eros dio felis, adipiscing leclitis. Uma, donet turpis sapienis volutpat. Quisque nec non met quis. Vasca tellus justo odio patrullent mauris condatur bonen in.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="faq-item">
+                    <input type="checkbox" id="faq4" class="faq-toggle">
+                    <label for="faq4" class="faq-question">
+                        <span class="question-text">What Does Royalty Free Mean?</span>
+                        <span class="arrow">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M7.41 8.84L12 13.42l4.59-4.58L18 10.25l-6 6-6-6z"/>
+                            </svg>
+                        </span>
+                    </label>
+                    <div class="faq-answer">
+                        <div class="answer-content">
+                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras facilitis facilisis nibh eros dio felis, adipiscing leclitis. Uma, donet turpis sapienis volutpat. Quisque nec non met quis. Vasca tellus justo odio patrullent mauris condatur bonen in.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- العمود الثاني -->
+            <div class="faq-column">
+                <!-- FAQ Item 5 -->
+                <div class="faq-item">
+                    <input type="checkbox" id="faq5" class="faq-toggle">
+                    <label for="faq5" class="faq-question">
+                        <span class="question-text">What Does Royalty Free Mean?</span>
+                        <span class="arrow">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M7.41 8.84L12 13.42l4.59-4.58L18 10.25l-6 6-6-6z"/>
+                            </svg>
+                        </span>
+                    </label>
+                    <div class="faq-answer">
+                        <div class="answer-content">
+                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras facilitis facilisis nibh eros dio felis, adipiscing leclitis. Uma, donet turpis sapienis volutpat. Quisque nec non met quis. Vasca tellus justo odio patrullent mauris condatur bonen in.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 6 -->
+                <div class="faq-item">
+                    <input type="checkbox" id="faq6" class="faq-toggle">
+                    <label for="faq6" class="faq-question">
+                        <span class="question-text">What Does Royalty Free Mean?</span>
+                        <span class="arrow">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M7.41 8.84L12 13.42l4.59-4.58L18 10.25l-6 6-6-6z"/>
+                            </svg>
+                        </span>
+                    </label>
+                    <div class="faq-answer">
+                        <div class="answer-content">
+                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras facilitis facilisis nibh eros dio felis, adipiscing leclitis. Uma, donet turpis sapienis volutpat. Quisque nec non met quis. Vasca tellus justo odio patrullent mauris condatur bonen in.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- FAQ Item 7 -->
+                <div class="faq-item">
+                    <input type="checkbox" id="faq7" class="faq-toggle">
+                    <label for="faq7" class="faq-question">
+                        <span class="question-text">What Does Royalty Free Mean?</span>
+                        <span class="arrow">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M7.41 8.84L12 13.42l4.59-4.58L18 10.25l-6 6-6-6z"/>
+                            </svg>
+                        </span>
+                    </label>
+                    <div class="faq-answer">
+                        <div class="answer-content">
+                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras facilitis facilisis nibh eros dio felis, adipiscing leclitis. Uma, donet turpis sapienis volutpat. Quisque nec non met quis. Vasca tellus justo odio patrullent mauris condatur bonen in.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 8 -->
+                <div class="faq-item">
+                    <input type="checkbox" id="faq8" class="faq-toggle">
+                    <label for="faq8" class="faq-question">
+                        <span class="question-text">What Does Royalty Free Mean?</span>
+                        <span class="arrow">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M7.41 8.84L12 13.42l4.59-4.58L18 10.25l-6 6-6-6z"/>
+                            </svg>
+                        </span>
+                    </label>
+                    <div class="faq-answer">
+                        <div class="answer-content">
+                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras facilitis facilisis nibh eros dio felis, adipiscing leclitis. Uma, donet turpis sapienis volutpat. Quisque nec non met quis. Vasca tellus justo odio patrullent mauris condatur bonen in.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <img src="./assets/css/img/Vector (3).png" alt="Student with laptop" class="page-image">
+    </main>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <section>
+                <div class="footer-brand">
+                    <img src="./assets/css/img/Isolation_Mode.png" alt="EduPress">
+                    <span>EduPress</span>
+                </div>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            </section>
+
+
+            <section>
+            <h4>GET HELP</h4>
+            <a href="contact.html">Connect Us</a>
+            <a href="#">Latent Articles</a>
+            <a href="page.html">FAQ</a>
+        </section>
+
+
+            <section>
+                <h4>PROGRAMS</h4>
+                <a href="#">Art & Design</a>
+                <a href="">Business</a>
+                <a href="#">IT & Software Languages</a>
+                <a href="">Programming</a>
+            </section>
+
+            <section>
+                <h4>CONTACT US</h4>
+                <p>Address: 2321 New Design St., Lorem Ipsum10 Hudson Yards, USA</p>
+                <p>Tel: + (123) 2500-507-8988</p>
+                <p>Mail: supportlimd@gmail.com</p>
+                <div class="social-icons">
+                    <a href="#"><img src="./assets/css/img/face (2).png" alt="Facebook"></a>
+                    <a href="#"><img src="./assets/css/img/thread.png" alt="Twitter"></a>
+                    <a href="#"><img src="./assets/css/img/youtube.png" alt="YouTube"></a>
+                    <a href="#"><img src="./assets/css/img/insta.png" alt="Instagram"></a>
+                </div>
+            </section>
+        </div>
+        
+        <div class="copyright">
+            <p>Copyright © 2024 LamnPress UAS | Powered by ThimPress.</p>
+        </div>
+    </footer>
+</body>
+</html>
